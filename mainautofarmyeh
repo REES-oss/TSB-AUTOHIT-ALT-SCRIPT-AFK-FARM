@@ -1,0 +1,260 @@
+--02.1.V1.madeinstudio+visualstudio.,.....
+
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local TextLabel = Instance.new("TextLabel")
+local TextButton = Instance.new("TextButton")
+local UICorner_2 = Instance.new("UICorner")
+local TextButton_2 = Instance.new("TextButton")
+local UICorner_3 = Instance.new("UICorner")
+local TextLabel_2 = Instance.new("TextLabel")
+
+
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(17, 17, 17)
+Frame.BackgroundTransparency = 0.100
+Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.137065634, 0, 0.288092196, 0)
+Frame.Size = UDim2.new(0, 268, 0, 216)
+
+UICorner.Parent = Frame
+
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1.000
+TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Position = UDim2.new(0.123985402, 0, 0.0324074067, 0)
+TextLabel.Size = UDim2.new(0, 200, 0, 36)
+TextLabel.Font = Enum.Font.SourceSansBold
+TextLabel.Text = "AUTO FARMER V1"
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.TextSize = 20.000
+
+TextButton.Parent = Frame
+TextButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+TextButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton.BorderSizePixel = 0
+TextButton.Position = UDim2.new(0.217694417, 0, 0.340239912, 0)
+TextButton.Size = UDim2.new(0, 151, 0, 54)
+TextButton.Font = Enum.Font.SourceSansBold
+TextButton.Text = "AutoMoves"
+TextButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton.TextSize = 18.000
+
+UICorner_2.Parent = TextButton
+
+TextButton_2.Parent = Frame
+TextButton_2.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+TextButton_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_2.BorderSizePixel = 0
+TextButton_2.Position = UDim2.new(0.217694417, 0, 0.590239942, 0)
+TextButton_2.Size = UDim2.new(0, 151, 0, 39)
+TextButton_2.Visible = false
+TextButton_2.Font = Enum.Font.SourceSansBold
+TextButton_2.Text = "Auto M1"
+TextButton_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_2.TextSize = 18.000
+
+UICorner_3.Parent = TextButton_2
+
+TextLabel_2.Parent = Frame
+TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_2.BackgroundTransparency = 1.000
+TextLabel_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_2.BorderSizePixel = 0
+TextLabel_2.Position = UDim2.new(0.123985402, 0, 0.634259284, 0)
+TextLabel_2.Size = UDim2.new(0, 200, 0, 15)
+TextLabel_2.Font = Enum.Font.SourceSansBold
+TextLabel_2.Text = "Check f9 ( console ) for more info"
+TextLabel_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_2.TextSize = 20.000
+
+-- Scripts:
+
+local function ZFXKPAL_fake_script() -- ScreenGui.anc1 
+	local script = Instance.new('LocalScript', ScreenGui)
+
+	wait (0) 
+	
+	game.StarterGui:SetCore("SendNotification",  {	 
+		Title = "NOTE:"; 
+		Text = "YOU MUST USE GENOS / CYBORG OR THIS SCRIPT WONT WORK."; 
+		Icon = ""; --- PUT 0 OR NOTHING 
+		Duration = 4; 
+		
+	})
+end
+coroutine.wrap(ZFXKPAL_fake_script)()
+local function XXLZQR_fake_script() -- ScreenGui.anc 
+	local script = Instance.new('LocalScript', ScreenGui)
+
+	wait (0) 
+	
+	game.StarterGui:SetCore("SendNotification",  {	 
+		Title = "NOTE:"; 
+		Text = "PC ONLY."; 
+		Icon = ""; --- PUT 0 OR NOTHING 
+		Duration = 4; 
+		
+	})
+end
+coroutine.wrap(XXLZQR_fake_script)()
+local function MSENB_fake_script() -- Frame.drag 
+	local script = Instance.new('LocalScript', Frame)
+
+	local UI = script.Parent
+	
+	local Dragging
+	local Input
+	local Start
+	local StartPosition
+	
+	function Lerp(A, B, M)
+		return A + (B - A) * M
+	end
+	
+	local LMPos
+	local LGPos
+	
+	local Speed = 13
+	
+	function Update(Time)
+		if not StartPosition then
+			return
+		end
+	
+		if not Dragging and LGPos then
+			UI.Position = UDim2.new(StartPosition.X.Scale, Lerp(UI.Position.X.Offset, LGPos.X.Offset, Time * Speed), StartPosition.Y.Scale, Lerp(UI.Position.Y.Offset, LGPos.Y.Offset, Time * Speed))
+			return
+		end
+	
+		local Delta = (LMPos - game:GetService("UserInputService"):GetMouseLocation())
+	
+		local xGoal = (StartPosition.X.Offset - Delta.X)
+		local yGoal = (StartPosition.Y.Offset - Delta.Y)
+	
+		LGPos = UDim2.new(StartPosition.X.Scale, xGoal, StartPosition.Y.Scale, yGoal)
+		UI.Position = UDim2.new(StartPosition.X.Scale, Lerp(UI.Position.X.Offset, xGoal, Time * Speed), StartPosition.Y.Scale, Lerp(UI.Position.Y.Offset, yGoal, Time * Speed))
+	end
+	
+	UI.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			Dragging = true
+			Start = input.Position
+			StartPosition = UI.Position
+			LMPos = game:GetService("UserInputService"):GetMouseLocation()
+	
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					Dragging = false
+				end
+			end)
+		end
+	end)
+	
+	UI.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			Input = input
+		end
+	end)
+	
+	game:GetService("RunService").Heartbeat:Connect(Update)
+end
+coroutine.wrap(MSENB_fake_script)()
+local function VWIA_fake_script() -- TextButton.LocalScript 
+	local script = Instance.new('LocalScript', TextButton)
+
+	local button = script.Parent
+	local player = game.Players.LocalPlayer
+	local backpack = player:WaitForChild("Backpack")
+	local character = player.Character or player.CharacterAdded:Wait()
+	
+	local skills = {
+		{ name = "Machine Gun Blows", cooldown = 15.42, anim = 2.18, lastUsed = 0 },
+		{ name = "Ignition Burst", cooldown = 17.95, anim = 1.67, lastUsed = 0 },
+		{ name = "Blitz Shot", cooldown = 25.35, anim = 2.75, lastUsed = 0 }, --- CD OF EVERY MOVE ANIM CD, AND MOVES CD
+		{ name = "Jet Dive", cooldown = 17.94, anim = 1.54, lastUsed = 0 }
+	}
+	
+	local isRunning = false
+	
+	-- Function to use a skill
+	local function useSkill(skill)
+		local tool = backpack:FindFirstChild(skill.name) or character:FindFirstChild(skill.name)
+		if not tool then
+			warn(skill.name .. " not found.")
+			return false
+		end
+	
+		local humanoid = character:WaitForChild("Humanoid")
+		humanoid:EquipTool(tool)
+		task.wait(0.1)
+	
+	
+		if skill.name == "Blitz Shot" then
+			pcall(function()
+				tool:Activate()
+				task.wait(0.05)
+				tool:Deactivate()
+			end)
+		else
+			pcall(function() tool:Activate() end)
+		end
+	
+		task.wait(skill.anim) ---- SO BLITZ SHOT WONT BREAK 
+		humanoid:UnequipTools()
+	
+		skill.lastUsed = tick()
+		print("Used:", skill.name)
+		return true
+	end
+	
+	
+	local function isReady(skill)
+		return (tick() - skill.lastUsed) >= skill.cooldown
+	end
+	
+	local function startCombo()
+		isRunning = true
+	
+	
+		for _, skill in ipairs(skills) do
+			if not isRunning then return end
+			useSkill(skill)
+		end
+	
+	
+		while isRunning do
+			local usedSkill = false
+			for _, skill in ipairs(skills) do
+				if not isRunning then return end
+				if isReady(skill) then
+					useSkill(skill)
+					usedSkill = true
+				end
+			end
+			if not usedSkill then
+				task.wait(0.2)
+			end
+		end
+	end
+	
+	button.MouseButton1Click:Connect(function()
+		if not isRunning then
+			print("AFK FARM: ON")
+			startCombo()
+		else
+			print("AFK FARM: OFF")
+			isRunning = false
+		end
+	end)
+	
+end
+coroutine.wrap(VWIA_fake_script)()
